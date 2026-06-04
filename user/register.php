@@ -1,16 +1,23 @@
 <?php
 session_start();
-require "config.php";
+require "../config/db.php";
 
 $error = "";
 $success = "";
 
 if ($_SERVER['REQUEST_METHOD'] == "POST") {
+
     $username = $_POST['username'];
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
-    // cek username exist
-    $check = $conn->prepare("SELECT id FROM users WHERE username=?");
+    $city = $_POST['city'];
+    $province = $_POST['province'];
+    $domicile = $_POST['domicile'];
+    $age = $_POST['age'];
+    $gender = $_POST['gender'];
+    $job = $_POST['job'];
+
+    $check = $con->prepare("SELECT id FROM users WHERE username=?");
     $check->bind_param("s", $username);
     $check->execute();
     $res = $check->get_result();
@@ -18,11 +25,26 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
     if ($res->num_rows > 0) {
         $error = "Username sudah digunakan!";
     } else {
-        $stmt = $conn->prepare("INSERT INTO users(username, password) VALUES (?,?)");
-        $stmt->bind_param("ss", $username, $password);
-        $stmt->execute();
+        $stmt = $con->prepare("
+            INSERT INTO users 
+            (username, password, city, province, domicile, age, gender, job) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ");
 
-        $success = "Registrasi berhasil! Silakan login.";
+        $stmt->bind_param(
+            "sssssiss",
+            $username,
+            $password,
+            $city,
+            $province,
+            $domicile,
+            $age,
+            $gender,
+            $job
+        );
+
+        $stmt->execute();
+        $success = "Registrasi berhasil!";
     }
 }
 ?>
@@ -35,25 +57,29 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
 </head>
 <body>
 
-<h2>Register</h2>
+<h2>Register JustWear</h2>
+
+<?php if($error) echo "<p style='color:red'>$error</p>"; ?>
+<?php if($success) echo "<p style='color:green'>$success</p>"; ?>
 
 <form method="POST">
-    <input type="text" name="username" placeholder="Username" required><br><br>
 
-    <input type="password" name="password" placeholder="Password" required><br><br>
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
 
-    <button type="submit" class="btn">Register</button>
+    <input type="text" name="city" placeholder="Kota" required>
+    <input type="text" name="province" placeholder="Provinsi" required>
+    <input type="text" name="domicile" placeholder="Alamat Domisili" required>
+
+    <input type="number" name="age" placeholder="Umur" required>
+
+    <select name="gender" required>
+        <option value="">Pilih Gender</option>
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+    </select>
+
+    <input type="text" name="job" placeholder="Pekerjaan" required>
+
+    <button type="submit">Register</button>
 </form>
-
-<?php if ($error): ?>
-    <p style="color:red;"><?= $error ?></p>
-<?php endif; ?>
-
-<?php if ($success): ?>
-    <p style="color:green;"><?= $success ?></p>
-<?php endif; ?>
-
-<p>Sudah punya akun? <a href="login.php">Login</a></p>
-
-</body>
-</html>

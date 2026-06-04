@@ -1,0 +1,136 @@
+/* =============================
+   STYLE CERAH UNTUK E-COMMERCE
+   ============================= */
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f9ff; /* biru pastel */
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+h1, h2, h3 {
+    color: #f13d85; /* merah muda */
+}
+
+a {
+    text-decoration: none;
+    color: #f13d85; /* merah muda */
+    font-weight: bold;
+}
+
+a:hover {
+    color: #d63384; /* merah muda gelap untuk hover */
+}
+
+/* =============================
+   BUTTON
+   ============================= */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: #3d5af1; /* biru utama */
+    color: #ffffff; /* putih untuk kontras */
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: #5a6fd8; /* biru lebih terang untuk hover */
+}
+
+/* =============================
+   PRODUCT LIST
+   ============================= */
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-card {
+    background: #ffffff;
+    width: 220px;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: 0.2s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.product-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* =============================
+   PRODUCT DETAIL
+   ============================= */
+.product-detail {
+    background: #ffffff;
+    padding: 20px;
+    width: 400px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.detail-img {
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+/* =============================
+   TABLE STYLE (CART & ADMIN)
+   ============================= */
+table {
+    background: #ffffff;
+    border-collapse: collapse;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+table th {
+    background: #3d5af1; /* biru utama */
+    color: white;
+    padding: 10px;
+}
+
+table td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f2f5ff; /* biru pastel muda */
+}
+
+/* =============================
+   INPUT FORM
+   ============================= */
+input[type="text"],
+input[type="password"],
+input[type="number"],
+input[type="file"] {
+    width: 95%;
+    padding: 10px;
+    border: 2px solid #d4dfff; /* biru pastel */
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+input:focus {
+    border-color: #3d5af1; /* biru utama */
+    outline: none;
+}
+
